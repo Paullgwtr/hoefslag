@@ -3,6 +3,10 @@
 - Muziek: Kevin MacLeod (incompetech.com), ingekort en bewerkt, onder [Creative Commons Naamsvermelding 4.0](https://creativecommons.org/licenses/by/4.0/). De nummers staan in [hoefslag-muziek](https://github.com/Paullgwtr/hoefslag-muziek).
 - Materiaalfoto's: [Poly Haven](https://polyhaven.com), CC0.
 - [Mediabunny](https://github.com/Vanilagy/mediabunny) 1.66.8, ongewijzigd, onder de [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). De broncode staat op die pagina.
+- "Kur uit video" gebruikt deze onderdelen, in de map `video`:
+  - [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) (model YOLOX-Nano, ongewijzigd). Copyright (c) 2021-2022 Megvii Inc., Apache-licentie 2.0, zie [video/APACHE-2.0.txt](video/APACHE-2.0.txt).
+  - [OpenCV.js](https://github.com/TechStark/opencv-js) 5.0.0-release.1, ongewijzigd, van [OpenCV](https://opencv.org). Apache-licentie 2.0, zie [video/APACHE-2.0.txt](video/APACHE-2.0.txt).
+  - [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1, ongewijzigd. Copyright (c) Microsoft Corporation, MIT-licentie (de voorwaarden hieronder gelden ook hiervoor).
 - Het vergroten van het beeld is gebaseerd op EASU uit AMD FidelityFX Super Resolution 1. Copyright (c) 2021 Advanced Micro Devices, Inc., MIT-licentie (tekst hieronder).
 - [three.js](https://threejs.org) 0.188.0, MIT-licentie:
 
