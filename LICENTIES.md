@@ -2,6 +2,7 @@
 
 - Muziek: Kevin MacLeod (incompetech.com), ingekort en bewerkt, onder [Creative Commons Naamsvermelding 4.0](https://creativecommons.org/licenses/by/4.0/). De nummers staan in [hoefslag-muziek](https://github.com/Paullgwtr/hoefslag-muziek).
 - Materiaalfoto's: [Poly Haven](https://polyhaven.com), CC0.
+- Publiek en jury: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), verkleind en in zithouding gezet. Copyright (c) 2020 Microsoft, MIT-licentie (de voorwaarden hieronder gelden ook hiervoor).
 - [Mediabunny](https://github.com/Vanilagy/mediabunny) 1.66.8, ongewijzigd, onder de [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). De broncode staat op die pagina.
 - "Kur uit video" gebruikt deze onderdelen, in de map `video`:
   - [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) (model YOLOX-Nano, ongewijzigd). Copyright (c) 2021-2022 Megvii Inc., Apache-licentie 2.0, zie [video/APACHE-2.0.txt](video/APACHE-2.0.txt).
