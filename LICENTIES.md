@@ -2,6 +2,7 @@
 
 - Muziek: Kevin MacLeod (incompetech.com), ingekort en bewerkt, onder [Creative Commons Naamsvermelding 4.0](https://creativecommons.org/licenses/by/4.0/). De nummers staan in [hoefslag-muziek](https://github.com/Paullgwtr/hoefslag-muziek).
 - Materiaalfoto's: [Poly Haven](https://polyhaven.com), CC0.
+- Vacht en manen van het bruine paard: bewerkt uit een foto van [WordPress Photo Directory](https://wordpress.org/photos/photo/114660fcc5/) en een van [rawpixel](https://www.rawpixel.com/image/5916610/image-public-domain-free-animal), allebei CC0.
 - Publiek en jury: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), verkleind en in zithouding gezet. Copyright (c) 2020 Microsoft, MIT-licentie (de voorwaarden hieronder gelden ook hiervoor).
 - [Mediabunny](https://github.com/Vanilagy/mediabunny) 1.66.8, ongewijzigd, onder de [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). De broncode staat op die pagina.
 - "Kur uit video" gebruikt deze onderdelen, in de map `video`:
