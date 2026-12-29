@@ -17,7 +17,7 @@
 <body>
 <canvas id="view" aria-label="3D-paard in de rijbaan. Sleep om te draaien, knijp of scroll om te zoomen."></canvas>
 <noscript><style>#loading,#tools,#panel,.lade{display:none!important}</style><div id="noapp"><h1>Hoefslag start hier niet</h1><p>Dit is een voorvertoning, en daarin draaien geen apps. Zo zie je dat bij bestanden uit WhatsApp of Mail op een iPhone of iPad.</p><p>Open op een iPhone of iPad deze pagina in Safari: <a href="https://paullgwtr.github.io/hoefslag/">paullgwtr.github.io/hoefslag</a></p><p>Op een computer of Android-telefoon kun je het bestand zelf openen in de browser, bijvoorbeeld Chrome, Edge of Samsung Internet.</p></div></noscript>
-<div id="loading" data-groot="33617133">
+<div id="loading" data-groot="33618475">
   <h1>Hoefslag</h1>
   <div id="l-baan" aria-hidden="true">
     <i class="l-ramen"></i><i class="l-lampen"></i><i class="l-zand"></i><i class="l-hek"></i>
@@ -4929,7 +4929,7 @@ attribute vec3 _strand; attribute vec3 _tan; uniform float uTime, uWind;`).repla
         float t0 = 0., t1 = min(ver, 42.); if (d.y > .001) t1 = min(t1, max(0., (6.9 - oog.y) / d.y)); // boven de ramen hangt niets
         float j = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))), som = 0., stap = (t1 - t0) / 13.;
         for (int i = 0; i < 13; i++) { vec3 q = oog + d * (t0 + (float(i) + j) * stap); float dik = .55 + .9 * texture2D(tLuchtRuis, (q.xz * vec2(.7, .55) + vec2(uTik * .05, q.y * 1.1 - uTik * .02)) / 128.).r; som += (baan(q) * uBaan + lamp(q) * uLampen) * dik; }
-        float naar = max(0., dot(d, ZON)), fase = mix(1., .6 + 3.2 * naar * naar * naar, uBaan); // stof verstrooit vooral vooruit: tegen het licht in zie je het best
+        float naar = max(0., dot(d, ZON)), fase = mix(1., .6 + 1.1 * naar * naar * naar, uBaan); // stof verstrooit vooral vooruit: tegen het licht in zie je het best, maar het paard moet goed te zien blijven
         gl_FragColor = vec4(som * stap * fase, z, 0., 1.);
       }`,{...r,...pv,uWereld:Fv(new bn),uTik:Fv(0)}),this.mZacht=Pv(this.mBlur.fragmentShader,{tAo:Fv(this.lucht.texture),uPx:Fv(new L)}),this.mBright=Pv(`varying vec2 vUv; uniform sampler2D tMap; uniform vec2 uStep;
       void main() { vec3 s = vec3(0.); for (int i = 0; i < 4; i++) { vec3 c = min(textureLod(tMap, vUv + (vec2(i % 2, i / 2) - .5) * uStep * 2., 0.).rgb, vec3(12.)); float l = max(c.r, max(c.g, c.b)); s += c * smoothstep(1.1, 2.6, l); } gl_FragColor = vec4(s * .25, 1.); }`,{tMap:Fv(this.scene.texture),uStep:Fv(new L)}),this.mGauss=Pv(`varying vec2 vUv; uniform sampler2D tMap; uniform vec2 uStep;
@@ -4952,11 +4952,20 @@ attribute vec3 _strand; attribute vec3 _tan; uniform float uTime, uWind;`).repla
       #include <tonemapping_pars_fragment>
       ${i}
       vec3 shot(vec2 uv) { return min(textureLod(tMap, uv, 0.).rgb, vec3(16.)); }
+      /** De nevel is grof berekend. Tel daarom vooral buren mee die even ver weg zijn, anders krijgt een donkere rand voor een lichtbaan trapjes. */
+      float nevel() {
+        vec2 e = .75 / vec2(textureSize(tDepth, 0)); float z0 = min(viewZ(vUv), 42.); vec4 z = min(vec4(viewZ(vUv + e), viewZ(vUv - e), viewZ(vUv + vec2(e.x, -e.y)), viewZ(vUv + vec2(-e.x, e.y))), vec4(42.)); // verder dan 42 m telt mLucht niet
+        vec2 n = vec2(textureSize(tLucht, 0)), p = vUv * n - .5, m = floor(p + .5); float s0 = 0., w0 = 0.; vec4 s = vec4(0.), w = vec4(0.), ver = smoothstep(12., 25., z); float ver0 = smoothstep(12., 25., z0);
+        for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+          vec2 t = m + vec2(x, y), a = max(vec2(0.), 1.5 - abs(t - p)), q = textureLod(tLucht, (t + .5) / n, 0.).rg; q.y = min(q.y, 42.); float g = a.x * a.y, d0 = .015 + abs(q.y - z0) / z0, k0 = g / (d0 * d0); vec4 d = .015 + abs(q.y - z) / z, k = g / (d * d);
+          s0 += q.x * mix(min(1., z0 / q.y), 1., ver0) * k0; w0 += k0; s += q.x * mix(min(vec4(1.), z / q.y), vec4(1.), ver) * k; w += k; } // staat een buur verder weg, dan hangt er tot hier minder
+        return (s0 / max(w0, 1e-5) * 2. + dot(s / max(w, vec4(1e-5)), vec4(1.))) / 6.; // ook net naast het beeldpunt gekeken: zo loopt de rand zacht
+      }
       void main() {
         vec3 c = shot(vUv);
         if (uBlur > 0.) c = mix(c, textureLod(tDof, vUv, 0.).rgb, smoothstep(.5, 2.2, coc(viewZ(vUv))));
         c *= mix(1., texture2D(tAo, vUv).r, uAo);
-        if (uNevel > 0.) c += texture2D(tLucht, vUv).r * uNevel * ${vv};
+        if (uNevel > 0.) c += nevel() * uNevel * ${vv};
         c += texture2D(tB1, vUv).rgb * .05 + texture2D(tB2, vUv).rgb * .07;
         vec2 v = vUv - .5; c *= 1. - dot(v, v) * .42;
         gl_FragColor = vec4(c, 1.);
